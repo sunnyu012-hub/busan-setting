@@ -36,19 +36,27 @@
     font: 600 15px var(--body); padding: 0 12px; cursor: pointer; white-space: nowrap; }
   .navs { flex: none; }
   @media (max-width: 360px) { .navs button { min-width: 40px; height: 40px; padding: 0 10px; } .navs { gap: 4px; } }
-  .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; margin-top: 16px; }
-  .chip { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0; border: 0; background: none;
+  .pick { margin-top: 16px; background: var(--chalk); border-radius: 22px; padding: 12px 6px 10px; }
+  .pick .ph { display: flex; justify-content: space-between; font-size: 12px; color: var(--sub); margin: 0 10px 12px; }
+  .pick .ph b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .pick .lg { display: flex; gap: 12px; justify-content: center; font-size: 11px; color: var(--sub); margin-top: 10px; }
+  .pick .lg span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: conic-gradient(var(--seomyeon) 0 33%, var(--pnu) 0 66%, var(--pogo) 0); margin-right: 4px; }
+  .pick .lg span + span::before { background: var(--wall); box-shadow: inset 0 0 0 1px var(--seam); }
+  .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 12px; }
+  .chip { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 4px 0; border: 0; background: none;
     color: var(--ink); font: 600 13px var(--body); cursor: pointer; }
-  .chip img, .chip .ci { width: 44px; height: 44px; border-radius: 50%; margin-bottom: 5px;
-    box-shadow: 0 0 0 2px var(--wall), 0 0 0 4.5px var(--c); transition: box-shadow .15s, filter .15s, opacity .15s; }
-  .chip .ci { display: grid; place-items: center; background: var(--ink); color: var(--wall); font: 400 13px var(--display); }
+  .chip img, .chip .ci { width: 46px; height: 46px; border-radius: 50%; margin-bottom: 5px;
+    box-shadow: 0 0 0 2px var(--chalk), 0 0 0 4.5px var(--c); transition: box-shadow .15s, filter .15s, opacity .15s; }
+  .chip .ci { display: grid; place-items: center; background: var(--ink); color: var(--chalk); font: 400 13px var(--display); }
   .chip.all { --c: var(--ink); }
   .chip b { font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .chip small { font-size: 11px; font-weight: 400; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .chip small.now { color: var(--c); font-weight: 700; }
-  .chip.all small, .chip.all small.now { color: var(--sub); }
-  .chip[aria-pressed="false"] img, .chip[aria-pressed="false"] .ci { box-shadow: 0 0 0 2px var(--wall), 0 0 0 3px var(--seam); filter: grayscale(1); opacity: .45; }
+  .chip i { position: absolute; top: -2px; left: calc(50% + 12px); font-style: normal; font-size: 10px; font-weight: 700; line-height: 1; padding: 4px 6px;
+    color: var(--on); background: var(--c); border-radius: 60% 45% 55% 40% / 55% 60% 40% 50%; box-shadow: 0 0 0 2px var(--chalk); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip i.old, .chip[aria-pressed="false"] i { background: var(--wall); color: var(--sub); }
+  .chip[aria-pressed="false"] img, .chip[aria-pressed="false"] .ci { box-shadow: 0 0 0 2px var(--chalk), 0 0 0 3px var(--seam); filter: grayscale(1); opacity: .45; }
   .chip[aria-pressed="false"] b { color: var(--sub); font-weight: 500; }
+  .mine .chip img { box-shadow: 0 0 0 2px var(--chalk), 0 0 0 4.5px var(--c); }
+  .mine .chip[aria-pressed="false"] img { box-shadow: 0 0 0 2px var(--chalk), 0 0 0 3px var(--seam); }
   @media (prefers-reduced-motion: reduce) { .chip img, .chip .ci { transition: none; } }
   .off { margin: 14px 2px 0; font-size: 12px; color: var(--red); }
   .off b { font-weight: 700; }
@@ -171,7 +179,11 @@
       <button id="next" aria-label="다음 달">›</button>
     </div>
   </div>
-  <div class="chips" id="chips"></div>
+  <div class="pick">
+    <div class="ph"><span>암장 고르기</span><span><b id="pickn">7</b> / 7곳</span></div>
+    <div class="chips" id="chips"></div>
+    <div class="lg"><span>일주일 안 뉴세팅</span><span>그 전</span></div>
+  </div>
   <p class="off" id="off" hidden></p>
 
   <div class="board" id="swipe">
@@ -341,19 +353,22 @@ function showChecked(j) {
   b.onclick = () => { box.hidden = !box.hidden; b.setAttribute("aria-expanded", !box.hidden); };
 }
 
-// 암장별 마지막 뉴세팅이 며칠 전인지(탈거는 뺌). 세팅 기간 안이면 "세팅 중"
-function fresh(id) {
+// 암장별 마지막 뉴세팅이 며칠 전인지(탈거는 뺌). 0 = 세팅 중, null = 아직 없음
+function freshN(id) {
   const l = S.data.settings.filter(s => s.gym === id && s.sector !== "탈거" && s.from <= todayIso);
-  if (!l.length) return "";
+  if (!l.length) return null;
   const to = l.reduce((m, s) => s.to > m ? s.to : m, "");
-  if (to >= todayIso) return "세팅 중";
-  const n = Math.round((parse(todayIso) - parse(to)) / 864e5);
-  return n === 1 ? "어제 세팅" : `${n}일 전 세팅`;
+  return to >= todayIso ? 0 : Math.round((parse(todayIso) - parse(to)) / 864e5);
 }
+function fresh(id) { const n = freshN(id); return n === null ? "" : n === 0 ? "세팅 중" : n === 1 ? "어제 세팅" : `${n}일 전 세팅`; }
+// 암장 고르기 판: 로고 + 오른쪽 위 홀드 모양 배지(일주일 안 뉴세팅은 암장 색, 그 전은 회색)
 function drawChips() {
   const c = $("chips"); if (!c) return;
-  c.innerHTML = `<button type="button" class="chip all" data-gym="" aria-pressed="${S.on.size === GYMS.length}"><span class="ci">ALL</span><b>전체</b><small>${GYMS.length}곳</small></button>` +
-    GYMS.map(g => `<button type="button" class="chip" style="${gc(g.id)}" data-gym="${g.id}" aria-pressed="${S.on.has(g.id)}"><img src="${g.logo}" alt=""><b>${g.short}</b><small class="${fresh(g.id) === "세팅 중" ? "now" : ""}">${fresh(g.id) || "&nbsp;"}</small></button>`).join("");
+  if ($("pickn")) $("pickn").textContent = S.on.size;
+  c.innerHTML = `<button type="button" class="chip all" data-gym="" aria-pressed="${S.on.size === GYMS.length}"><span class="ci">ALL</span><b>전체</b></button>` +
+    GYMS.map(g => { const n = freshN(g.id);
+      return `<button type="button" class="chip" style="${gc(g.id)}" data-gym="${g.id}" aria-pressed="${S.on.has(g.id)}" aria-label="${g.name}${n === null ? "" : " · " + fresh(g.id)}"><img src="${g.logo}" alt=""><b>${g.short}</b>${
+        n === null ? "" : `<i class="${n > 7 ? "old" : ""}">${n === 0 ? "세팅중" : "D+" + n}</i>`}</button>`; }).join("");
 }
 // 오늘 클로즈(이용 불가)인 암장 이름들. 필터와 상관없이 전체에서 찾는다
 function todayOff() { return GYMS.filter(g => S.data.settings.some(s => s.gym === g.id && s.mode === "클로즈" && s.from <= todayIso && todayIso <= s.to)).map(g => g.short); }
