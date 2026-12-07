@@ -120,7 +120,7 @@
   main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .vt { font: 400 30px/1.1 var(--display); margin: 8px 0 14px; }
   .vsub { color: var(--sub); font-size: 13px; margin: -8px 0 14px; }
-  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr);
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr);
     background: var(--chalk); border-top: 1px solid var(--seam); padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)); }
   .tabbar button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; border: 0; background: none;
     color: var(--sub); font: 500 11px var(--body); cursor: pointer; }
@@ -144,8 +144,42 @@
   .gy img { width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 2px var(--chalk), 0 0 0 4px var(--c); }
   .gy strong { display: block; font-size: 16px; }
   .gy p { margin: 0; color: var(--sub); font-size: 13px; }
-  .gy .go { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .gy .go a { display: grid; place-items: center; min-height: 40px; border-radius: 12px; background: var(--wall); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .go { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .go a { display: grid; place-items: center; min-height: 40px; border-radius: 12px; background: var(--wall); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .go a { background: var(--chalk); min-height: 48px; border-radius: 16px; }
+  .ib { background: var(--chalk); border-radius: 22px; padding: 14px; margin-bottom: 12px; }
+  .ih { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .ih img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px var(--chalk), 0 0 0 4px var(--c); }
+  .ih strong { font-size: 17px; } .ih p { margin: 0; color: var(--sub); font-size: 13px; }
+  .mapbox { background: var(--wall); border-radius: 16px; padding: 10px; }
+  .map { display: block; width: 100%; height: auto; max-height: 42vh; }
+  .map .fl { fill: var(--chalk); opacity: .7; }
+  .map .blk { fill: var(--seam); }
+  .map .nt { fill: var(--sub); font: 500 var(--fs2) var(--body); text-anchor: middle; dominant-baseline: central; }
+  .map .w { cursor: pointer; transition: opacity .2s; }
+  .map .w polygon { fill: var(--chalk); stroke: var(--ink); stroke-width: var(--sw); stroke-linejoin: round; transition: fill .2s; }
+  .map .w text { fill: var(--ink); font: 700 var(--fs) var(--body); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .map.has .w:not(.on) { opacity: .35; }
+  .map .w.on polygon { fill: var(--c); }
+  .map .w.on text { fill: var(--on); }
+  .map .w.on { animation: blink .5s ease-in-out 3 alternate; }
+  @keyframes blink { to { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .map .w.on { animation: none; } }
+  .secs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .secs button { display: inline-flex; align-items: baseline; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 20px;
+    background: var(--wall); color: var(--ink); font: 600 14px var(--body); cursor: pointer; }
+  .secs small { font-weight: 400; font-size: 12px; color: var(--sub); }
+  .secs button[aria-pressed="true"] { background: var(--c); color: var(--on); }
+  .secs button[aria-pressed="true"] small { color: inherit; opacity: .85; }
+  .strip { display: flex; height: 14px; margin-top: 14px; border-radius: 7px; overflow: hidden; }
+  .strip i { flex: 1; background: var(--g); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15); }
+  .sl { display: flex; justify-content: space-between; margin: 4px 2px 0; color: var(--sub); font-size: 11px; }
+  .hr small { font-variant-numeric: tabular-nums; }
+  .hr.now { font-weight: 700; } .hr.now small { color: var(--ink); }
+  .row.today b { font-size: 15px; } .row.today.open b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--seomyeon); margin-right: 8px; vertical-align: 1px; }
+  .hnote { color: var(--sub); font-size: 12px; margin: 0; padding: 8px 16px 10px; border-top: 1px solid var(--seam); }
+  .secbtn { border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+  .secbtn::after { content: " 📍"; font-size: 11px; }
   .grp { background: var(--chalk); border-radius: 18px; margin-bottom: 12px; padding: 4px 0; }
   .grp h3 { font-size: 12px; color: var(--sub); font-weight: 500; margin: 0; padding: 10px 16px 2px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 16px; border-top: 1px solid var(--seam); font-size: 15px; color: var(--ink); text-decoration: none; }
@@ -201,17 +235,10 @@
   </section>
  </section>
 
- <section id="v-grades" class="view" hidden>
-  <h1 class="vt">난이도표</h1>
-  <p class="vsub">암장별 난이도 색, 쉬운 것부터</p>
+ <section id="v-info" class="view" hidden>
+  <h1 class="vt">암장 정보</h1>
   <div class="gseg" id="gseg"></div>
-  <div id="ladder"></div>
- </section>
-
- <section id="v-gyms" class="view" hidden>
-  <h1 class="vt">암장 바로가기</h1>
-  <p class="vsub">인스타 공지와 길 찾기</p>
-  <div id="gymlist"></div>
+  <div id="ginfo"></div>
  </section>
 
  <section id="v-prefs" class="view" hidden>
@@ -242,8 +269,7 @@
 
 <nav class="tabbar" aria-label="메뉴">
   <button type="button" data-v="schedule"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2"/><circle cx="13" cy="14.5" r="1.2"/></svg>세팅일정</button>
-  <button type="button" data-v="grades"><svg viewBox="0 0 24 24"><path d="M5 20v-6M10 20V10M15 20V7M20 20V4"/></svg>난이도표</button>
-  <button type="button" data-v="gyms"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg>인스타</button>
+  <button type="button" data-v="info"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>암장 정보</button>
   <button type="button" data-v="prefs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>설정</button>
 </nav>
 
@@ -379,7 +405,7 @@ function evRow(s, withDate) {
   const g = G[s.gym], x = s.mode === "클로즈";
   return `<div class="ev ${x ? "close" : ""}" style="${gc(s.gym)}"><img src="${g.logo}" alt="">
     <div><strong>${g.name}<span class="badge ${x ? "x" : ""}">${x ? "이용 불가" : "오픈"}</span></strong>
-    <p>${withDate ? span(s) + " · " : ""}${esc(s.sector)} · ${esc(s.note)}</p></div>
+    <p>${withDate ? span(s) + " · " : ""}${wallOf(s.gym, s.sector) ? `<button type="button" class="secbtn" data-g="${s.gym}" data-s="${esc(s.sector)}" aria-label="${esc(s.sector)} 위치를 지도에서 보기">${esc(s.sector)}</button>` : esc(s.sector)} · ${esc(s.note)}</p></div>
     <a class="src" href="${esc(srcUrl(s))}" target="_blank" rel="noopener" aria-label="${g.name} 인스타그램에서 보기">${s.src ? "원문" : "인스타"} ↗</a></div>`;
 }
 function render() {
@@ -403,33 +429,116 @@ function render() {
   $("up").innerHTML = up.map(s => evRow(s, true)).join("") || `<div class="none">예정된 세팅이 없어요.</div>`;
   $("past").innerHTML = past.map(s => evRow(s, true)).join("") || `<div class="none">지난 세팅이 없어요.</div>`;
   $("pastsum").textContent = `지난 세팅 ${past.length}건`;
+  if (!$("v-info").hidden) drawInfo();
 }
 // 화면 전환: 주소 끝 #grades 처럼 화면마다 링크가 생긴다. 없으면 세팅일정
-const VIEWS = ["schedule", "grades", "gyms", "prefs"];
+const VIEWS = ["schedule", "info", "prefs"], OLD = { grades: "info", gyms: "info" };
 function show() {
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "schedule";
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : OLD[h] || "schedule";
   VIEWS.forEach(k => $("v-" + k).hidden = k !== v);
   document.querySelectorAll(".tabbar button").forEach(b => b.dataset.v === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  if (v === "grades") drawGrades(); if (v === "gyms") drawGyms(); if (v === "prefs") drawPrefs();
+  if (v === "info") drawInfo(); if (v === "prefs") drawPrefs();
   scrollTo(0, 0);
 }
+// 카드의 섹터 이름을 누르면 암장 정보 지도에서 그 벽을 강조
+document.addEventListener("click", e => {
+  const b = e.target.closest(".secbtn"); if (!b) return;
+  gsel = b.dataset.g; hl = wallOf(gsel, b.dataset.s).k;
+  location.hash === "#info" ? show() : location.hash = "info";
+});
 document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => { location.hash = b.dataset.v === "schedule" ? "" : b.dataset.v; show(); });
 addEventListener("hashchange", show);
 
-// 난이도표: data.json의 grades[암장] = [{c:"#색", n:"이름", v:"메모"}]. 없으면 준비 중
-let gsel = GYMS[0].id;
-function drawGrades() {
-  $("gseg").innerHTML = GYMS.map(g => `<button type="button" data-g="${g.id}" aria-pressed="${g.id === gsel}"><img src="${g.logo}" alt="">${g.short}</button>`).join("");
-  $("gseg").querySelectorAll("button").forEach(b => b.onclick = () => { gsel = b.dataset.g; drawGrades(); });
-  const list = ((S.data.grades || {})[gsel] || []).filter(x => /^#[0-9a-f]{3,8}$/i.test(x.c || ""));
-  $("ladder").innerHTML = list.length ? list.map((x, i) => `<div class="lv" style="--c:${x.c}"><i></i><strong>${esc(x.n)}</strong><small>${esc(x.v || i + 1 + "단계")}</small></div>`).join("")
-    : `<div class="empty">${G[gsel].name} 난이도표는 아직 정리 전이에요.<br><a href="https://www.instagram.com/${G[gsel].ig}/" target="_blank" rel="noopener">인스타에서 보기 ↗</a></div>`;
+// 섹터 지도: 암장 공지 이미지를 보고 단순화해서 그린 것(좌표 = 원본 이미지 기준). k = 일정의 섹터 이름, also = 같은 벽으로 볼 이름
+const MAPS = {
+  seomyeon: { vb: "790 440 910 1380", fs: 46,
+    floor: "870,470 1330,545 1680,530 1660,1800 1540,1800 1190,1650 1160,1470 1380,1400 1380,960 1275,940 810,830",
+    walls: [{ k: "해피", p: "895,460 1330,545 1270,625 1180,615 1065,650 865,580" },
+      { k: "미드나잇", p: "805,730 955,765 1035,705 1150,745 1180,830 1275,880 1275,940 805,830" },
+      { k: "락랜드", p: "1465,720 1600,560 1655,555 1655,1135 1545,1065 1535,840 1465,830", r: -90, t: [1585, 850] },
+      { k: "캐슬", p: "1520,1225 1655,1180 1655,1590 1520,1530 1520,1410 1560,1340 1520,1290", r: -90, t: [1595, 1385] }] },
+  namcheon: { vb: "0 350 920 1500", fs: 50,
+    floor: "100,360 760,840 640,1000 520,1320 410,1840 190,1800 105,1735 245,1050 0,470",
+    walls: [{ k: "레드", p: "190,525 250,465 730,830 565,905 480,790 405,800 320,650 295,640", r: 37, t: [440, 690] },
+      { k: "화이트", p: "540,1315 640,1290 895,965 830,910 760,990 680,1015 650,1120 635,1195 590,1215", r: -52, t: [735, 1110] },
+      { k: "브라운", also: ["브라운1", "브라운2"], p: "250,1045 385,965 510,1055 470,1185 410,1215 360,1490 400,1550 380,1690 225,1660 220,1700 135,1680 170,1510 220,1505 285,1170", r: -80, t: [320, 1330] }] },
+  pnu: { vb: "150 715 1420 890", fs: 60,
+    floor: "160,725 1555,745 1555,1590 160,1590", blk: ["160,725 515,725 515,870 445,870 445,1220 160,1220"],
+    walls: [{ k: "버터밀크", p: "520,725 1365,725 1310,790 1150,805 1085,990 920,1030 720,1025 640,910 520,905", t: [860, 860] },
+      { k: "아이스버그", p: "780,1140 890,1130 1090,1200 1145,1300 1080,1430 740,1475 605,1395 615,1275 720,1245" },
+      { k: "비숍", p: "1510,790 1555,790 1555,1545 1510,1545 1505,1440 1415,1395 1375,1240 1410,1180 1355,1080 1395,970 1505,890", r: 90, t: [1465, 1170] }] },
+  dolmenge: { vb: "165 85 420 295", fs: 17,
+    floor: "175,90 580,90 580,372 175,372", blk: ["287,228 333,228 333,266 287,266"],
+    notes: [["문보드", 310, 286], ["입구", 490, 245], ["트레이닝", 552, 284]],
+    walls: [{ k: "조약돌", p: "183,95 243,95 243,108 232,112 232,205 240,212 240,252 183,252", r: -90, t: [210, 175] },
+      { k: "몽돌", p: "298,95 400,95 400,210 362,210 362,108 298,108", r: -90, t: [381, 160] },
+      { k: "짱돌", p: "370,342 410,322 500,322 560,318 560,296 576,296 576,368 370,368", t: [455, 348] }] }
+};
+function wallOf(gym, sec) { return ((MAPS[gym] || {}).walls || []).find(w => w.k === sec || (w.also || []).includes(sec)); }
+// 운영시간(인스타 소개글·사용자 제공, 2026-12 확인). d = 월~일
+const HOURS = {
+  seomyeon: { d: [..."11111", "2", "2"].map(x => x === "1" ? "10:00~22:30" : "10:00~21:00") },
+  namcheon: { d: [..."11111", "2", "2"].map(x => x === "1" ? "10:00~22:30" : "10:00~21:00") },
+  pnu: { d: [..."11111", "2", "2"].map(x => x === "1" ? "12:00~22:30" : "10:00~21:00"), note: "세팅일엔 18:00 오픈" },
+  otter: { d: [..."11111", "2", "2"].map(x => x === "1" ? "12:00~22:00" : "12:00~19:00"), hol: true, note: "공휴일은 주말 시간 · 세팅 3주 주기" },
+  pogo: { d: ["12:00~22:30", "12:00~22:30", "12:00~22:30", "12:00~22:30", "12:00~22:30", "10:00~22:30", "10:00~20:00"], note: "세팅은 2주 간격 월요일(그 섹터만 이용 불가)" },
+  dolmenge: { d: ["격주 휴무", "10:00~22:30", "10:00~22:30", "10:00~22:30", "10:00~22:30", "10:00~21:00", "10:00~21:00"], note: "월요일은 격주로 정기휴무" },
+  reverse: { d: [..."11111", "2", "2"].map(x => x === "1" ? "10:30~22:00" : "12:00~19:00") }
+};
+const WD = "월화수목금토일";
+function hourRows(h, ti) {
+  const rows = [];
+  h.d.forEach((t, i) => { const r = rows[rows.length - 1]; r && r.t === t ? r.b = i : rows.push({ a: i, b: i, t }); });
+  return rows.map(r => `<div class="row hr ${ti >= r.a && ti <= r.b ? "now" : ""}">${r.a === r.b ? WD[r.a] : r.b - r.a === 1 ? WD[r.a] + "·" + WD[r.b] : WD[r.a] + "~" + WD[r.b]}<small>${r.t}</small></div>`).join("");
 }
-function drawGyms() {
-  $("gymlist").innerHTML = GYMS.map(g => `<div class="gy" style="${gc(g.id)}"><img src="${g.logo}" alt="">
-    <div><strong>${g.name}</strong><p>@${g.ig}${fresh(g.id) ? " · " + fresh(g.id) : ""}</p></div>
-    <div class="go"><a href="https://www.instagram.com/${g.ig}/" target="_blank" rel="noopener">인스타 ↗</a>
-    <a href="https://map.naver.com/p/search/${encodeURIComponent(g.name)}" target="_blank" rel="noopener">지도 ↗</a></div></div>`).join("");
+function todayLine(id) {
+  const h = HOURS[id], now = new Date(), ti = h.hol && HOLIDAYS[todayIso] ? 6 : (now.getDay() + 6) % 7, t = h.d[ti];
+  const set = S.data.settings.find(s => s.gym === id && s.mode === "클로즈" && s.from <= todayIso && todayIso <= s.to);
+  if (set) return { ti, txt: `오늘 세팅으로 이용 불가 · ${esc(set.note)}` };
+  const m = /^(\d\d):(\d\d)~(\d\d):(\d\d)$/.exec(t);
+  if (!m) return { ti, txt: `오늘 ${t}` };
+  const cur = now.getHours() * 60 + now.getMinutes(), o = m[1] * 60 + +m[2], c = m[3] * 60 + +m[4];
+  return { ti, txt: cur < o ? `오늘 ${m[1]}:${m[2]} 오픈` : cur < c ? `지금 영업 중 · ${m[3]}:${m[4]}까지` : "오늘 영업 끝", open: cur >= o && cur < c };
+}
+// 벽 상태: 세팅 중 / 다음 세팅 날짜 / 마지막 세팅 며칠 전
+function wallState(gym, w) {
+  const l = S.data.settings.filter(s => s.gym === gym && (s.sector === w.k || (w.also || []).includes(s.sector)));
+  if (l.some(s => s.from <= todayIso && todayIso <= s.to)) return "세팅 중";
+  const nx = l.filter(s => s.from > todayIso).sort((a, b) => a.from.localeCompare(b.from))[0];
+  if (nx) return md(nx.from) + " 세팅";
+  const last = l.reduce((m, s) => s.to > m ? s.to : m, "");
+  return last ? Math.round((parse(todayIso) - parse(last)) / 864e5) + "일 전 세팅" : "";
+}
+const mid = p => { const a = p.split(" ").map(x => x.split(",").map(Number)); return a.reduce((s, q) => [s[0] + q[0] / a.length, s[1] + q[1] / a.length], [0, 0]); };
+function mapSvg(gym) {
+  const m = MAPS[gym];
+  return `<svg class="map ${hl ? "has" : ""}" viewBox="${m.vb}" style="--fs:${m.fs}px;--sw:${m.fs / 9}px;--fs2:${m.fs * .7}px" role="img" aria-label="${G[gym].name} 섹터 지도${hl ? ", " + hl + " 강조" : ""}">
+    <polygon class="fl" points="${m.floor}"/>${(m.blk || []).map(p => `<polygon class="blk" points="${p}"/>`).join("")}
+    ${(m.notes || []).map(([t, x, y]) => `<text class="nt" x="${x}" y="${y}">${t}</text>`).join("")}
+    ${m.walls.map(w => { const [x, y] = w.t || mid(w.p);
+      return `<g class="w ${w.k === hl ? "on" : ""}" data-k="${w.k}"><polygon points="${w.p}"/><text x="${x}" y="${y}" ${w.r ? `transform="rotate(${w.r} ${x} ${y})"` : ""}>${w.k}</text></g>`; }).join("")}</svg>`;
+}
+let gsel = GYMS[0].id, hl = "";
+function drawInfo() {
+  $("gseg").innerHTML = GYMS.map(g => `<button type="button" data-g="${g.id}" aria-pressed="${g.id === gsel}"><img src="${g.logo}" alt="">${g.short}</button>`).join("");
+  $("gseg").querySelectorAll("button").forEach(b => b.onclick = () => { gsel = b.dataset.g; hl = ""; drawInfo(); });
+  $("gseg").querySelector('[aria-pressed="true"]').scrollIntoView({ block: "nearest", inline: "center" });
+  const g = G[gsel], m = MAPS[gsel], h = HOURS[gsel], td = todayLine(gsel);
+  const grades = ((S.data.grades || {})[gsel] || []).filter(x => /^#[0-9a-f]{3,8}$/i.test(x.c || ""));
+  $("ginfo").innerHTML = `<div class="ib" style="${gc(gsel)}">
+    <div class="ih"><img src="${g.logo}" alt=""><div><strong>${g.name}</strong><p>${fresh(gsel) || "@" + g.ig}</p></div></div>
+    ${m ? `<div class="mapbox">${mapSvg(gsel)}</div>
+      <div class="secs">${m.walls.map(w => `<button type="button" data-k="${w.k}" aria-pressed="${w.k === hl}">${w.k}<small>${wallState(gsel, w)}</small></button>`).join("")}</div>`
+      : `<div class="empty">섹터 지도는 아직 준비 중이에요.</div>`}
+    ${grades.length ? `<div class="strip" role="img" aria-label="난이도 쉬운 것부터 ${grades.map(x => esc(x.n)).join(", ")}">${grades.map(x => `<i style="--g:${x.c}" title="${esc(x.n)}"></i>`).join("")}</div><p class="sl"><span>쉬움</span><span>난이도 색 ${grades.length}단계</span><span>어려움</span></p>` : ""}
+  </div>
+  <div class="grp"><h3>운영시간</h3>
+    <div class="row today ${td.open ? "open" : ""}"><b>${td.txt}</b></div>${hourRows(h, td.ti)}
+    ${h.note ? `<p class="hnote">${h.note}</p>` : ""}</div>
+  <div class="go"><a href="https://www.instagram.com/${g.ig}/" target="_blank" rel="noopener">인스타 ↗</a>
+    <a href="https://map.naver.com/p/search/${encodeURIComponent(g.name)}" target="_blank" rel="noopener">길 찾기 ↗</a></div>`;
+  const pick = k => { hl = hl === k ? "" : k; drawInfo(); };
+  $("ginfo").querySelectorAll(".secs button, .map .w").forEach(b => b.onclick = () => pick(b.dataset.k));
 }
 // 설정: 내 암장(이 기기 저장), 화면 모드
 function drawPrefs() {
