@@ -1,0 +1,265 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><meta name="description" content="부산 클라이밍 암장 7곳의 루트세팅 일정을 한 캘린더로"></head><body><title>부산 암장 세팅 캘린더</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  /* 시안 A 초크 앤 홀드: 초크 묻은 회색 벽, 일정은 홀드 모양. 큰 월 숫자가 첫 화면. 모바일 1열 */
+  :root {
+    --wall: #e9ebe8; --chalk: #f7f8f6; --ink: #24272b; --sub: #6a6f74; --seam: #d3d7d3; --red: #d33a2f; --sat: #2f62c9;
+    --seomyeon: #3a9b2c; --namcheon: #24272b; --pnu: #2f6fd6; --otter: #8a5a2b; --pogo: #f2b705; --pogo-on: #24272b; --dolmenge: #8b8d92; --reverse: #1b9aa0;
+    --display: "Black Han Sans", "IBM Plex Sans KR", sans-serif; --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --wall: #1b1d1f; --chalk: #25282b; --ink: #eceeec; --sub: #9aa0a5; --seam: #34383c; --red: #f0776d; --sat: #87a6f0;
+    --namcheon: #eceeec; --namcheon-on: #1b1d1f; --pnu: #5b92ea; --otter: #b5814f; --dolmenge: #a6a8ad; --reverse: #2db4ba; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --wall: #1b1d1f; --chalk: #25282b; --ink: #eceeec; --sub: #9aa0a5; --seam: #34383c; --red: #f0776d; --sat: #87a6f0;
+    --namcheon: #eceeec; --namcheon-on: #1b1d1f; --pnu: #5b92ea; --otter: #b5814f; --dolmenge: #a6a8ad; --reverse: #2db4ba; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { background: var(--wall); color: var(--ink); font: 15px/1.55 var(--body);
+    background-image: radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--chalk) 70%, transparent) 0 90px, transparent 160px),
+                      radial-gradient(circle at 88% 30%, color-mix(in srgb, var(--chalk) 55%, transparent) 0 70px, transparent 140px); }
+  main { max-width: 560px; margin: 0 auto; padding-block: 18px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .top > div:first-child { min-width: 0; }
+  .month { display: flex; align-items: baseline; gap: 6px; font-family: var(--display); line-height: .9; }
+  .month b { font-size: clamp(56px, 19vw, 88px); font-weight: 400; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .month span { font-size: clamp(18px, 6vw, 26px); white-space: nowrap; }
+  .year { color: var(--sub); font-size: 13px; margin-top: 6px; }
+  .navs { display: flex; gap: 6px; padding-bottom: 6px; }
+  .navs button { min-width: 44px; height: 44px; border-radius: 22px; border: 0; background: var(--chalk); color: var(--ink);
+    font: 600 15px var(--body); padding: 0 12px; cursor: pointer; white-space: nowrap; }
+  .navs { flex: none; }
+  @media (max-width: 360px) { .navs button { min-width: 40px; height: 40px; padding: 0 10px; } .navs { gap: 4px; } }
+  .chips { display: flex; gap: 8px; overflow-x: auto; margin: 16px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0;
+    padding: 2px max(16px, env(safe-area-inset-left, 0px)) 6px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 4px; border-radius: 20px;
+    border: 0; background: var(--chalk); color: var(--ink); font: 500 14px var(--body); cursor: pointer; }
+  .chip img { width: 32px; height: 32px; border-radius: 50%; }
+  .chip[aria-pressed="true"] { background: var(--c); color: var(--on); border-radius: 3px; transform: rotate(-1deg); clip-path: polygon(0 10%, 3% 0, 97% 6%, 100% 0, 99% 50%, 100% 100%, 96% 94%, 4% 100%, 0 92%, 1% 50%); }
+  .chip[aria-pressed="false"] img { filter: grayscale(1); opacity: .5; }
+  .board { margin-top: 12px; background: var(--chalk); border-radius: 22px; padding: 12px 8px 14px; touch-action: pan-y; }
+  .dows, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .dows div { text-align: center; font-size: 12px; color: var(--sub); padding-bottom: 6px; }
+  .dows div:first-child { color: var(--red); } .dows div:last-child { color: var(--sat); }
+  .cell { min-height: 58px; border: 0; background: none; color: var(--ink); font: inherit; padding: 4px 0 6px; border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+  .cell.out { opacity: .32; }
+  .cell .n { font-size: 15px; font-weight: 500; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; font-variant-numeric: tabular-nums; }
+  .cell.sun .n, .cell.hol .n { color: var(--red); } .cell.sat .n { color: var(--sat); }
+  .cell.today .n { background: var(--ink); color: var(--chalk); }
+  .cell.sel { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .holds { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 40px; }
+  .hold { width: 11px; height: 10px; background: var(--c); border-radius: 60% 40% 55% 45% / 55% 60% 40% 45%; }
+  .hold:nth-child(2n) { border-radius: 45% 55% 40% 60% / 60% 45% 55% 40%; transform: rotate(18deg); }
+  .hold.close { background: repeating-linear-gradient(135deg, var(--c) 0 3px, color-mix(in srgb, var(--c) 45%, var(--chalk)) 3px 5px); }
+  .hn { font-size: 9px; color: var(--red); line-height: 1; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .day { margin-top: 14px; }
+  .day h2 { font: 400 22px var(--display); margin: 0 0 8px; }
+  .day h2 small { font: 500 13px var(--body); color: var(--red); margin-left: 6px; }
+  .ev { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px 12px 12px; border-radius: 18px;
+    background: var(--chalk); margin-bottom: 10px; }
+  .ev::before { content: ""; position: absolute; left: -5px; top: 8px; width: 34px; height: 16px; background: var(--c); transform: rotate(-32deg);
+    clip-path: polygon(0 10%, 3% 0, 97% 6%, 100% 0, 99% 50%, 100% 100%, 96% 94%, 4% 100%, 0 92%, 1% 50%); }
+  .ev.close::before { background: repeating-linear-gradient(120deg, var(--c) 0 5px, color-mix(in srgb, var(--c) 50%, var(--chalk)) 5px 8px); }
+  .ev img { width: 44px; height: 44px; border-radius: 50%; }
+  .ev strong { display: block; font-size: 16px; }
+  .ev p { margin: 0; color: var(--sub); font-size: 13px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 9px; margin-left: 6px; vertical-align: 2px;
+    background: var(--c); color: var(--on); transform: rotate(-2deg); clip-path: polygon(0 10%, 3% 0, 97% 6%, 100% 0, 99% 50%, 100% 100%, 96% 94%, 4% 100%, 0 92%, 1% 50%); }
+  .badge.x { background: var(--red); color: #fff; }
+  .none { color: var(--sub); padding: 14px 4px; font-size: 14px; }
+  section.next { margin-top: 26px; }
+  section.next h2 { font: 400 22px var(--display); margin: 0 0 10px; }
+  details { margin-top: 18px; }
+  summary { font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  .foot { color: var(--sub); font-size: 12px; margin-top: 22px; }
+  .foot a { color: var(--sub); }
+  .foot p { margin: 8px 0 0; }
+  .foot a.fb { display: inline-flex; align-items: center; min-height: 40px; margin-top: 14px; padding: 0 16px; border-radius: 20px;
+    background: var(--ink); color: var(--chalk); font: 500 13px var(--body); text-decoration: none; }
+  .credit { font-size: 11px; opacity: .75; margin-top: 12px !important; }
+  .checkbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 18px;
+    background: var(--chalk); color: var(--ink); font: 500 13px var(--body); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .checkbtn::after { content: "▾"; font-size: 11px; color: var(--sub); transition: transform .15s; }
+  .checkbtn[aria-expanded="true"]::after { transform: rotate(180deg); }
+  .log { margin-top: 8px; background: var(--chalk); border-radius: 14px; padding: 10px 14px 12px; color: var(--ink); font-size: 13px; }
+  .logtitle { color: var(--sub); font-size: 12px; margin: 0 0 4px !important; }
+  .logrow { padding: 7px 0; border-top: 1px solid var(--seam); font-variant-numeric: tabular-nums; }
+  .logrow:first-of-type { border-top: 0; }
+  .logrow b { display: block; font-weight: 600; }
+  .logrow span { color: var(--sub); }
+  .logrow ul { margin: 2px 0 0; padding-left: 18px; }
+  @media (prefers-reduced-motion: reduce) { .checkbtn::after { transition: none; } }
+  button:focus-visible, summary:focus-visible { outline: 2px solid var(--sat); outline-offset: 2px; }
+  @media (min-width: 700px) { .cell { min-height: 72px; } .holds { max-width: 60px; } .hold { width: 14px; height: 13px; } }
+</style>
+
+<main>
+  <div class="top">
+    <div>
+      <div class="month"><b id="mnum">12</b><span>월 세팅</span></div>
+      <div class="year" id="year"></div>
+    </div>
+    <div class="navs">
+      <button id="prev" aria-label="이전 달">‹</button>
+      <button id="today">오늘</button>
+      <button id="next" aria-label="다음 달">›</button>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+
+  <div class="board" id="swipe">
+    <div class="dows"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="day" id="day"></div>
+
+  <section class="next">
+    <h2>다가오는 세팅</h2>
+    <div id="up"></div>
+    <details><summary id="pastsum">지난 세팅</summary><div id="past"></div></details>
+  </section>
+
+  <div class="foot">
+    <button type="button" class="checkbtn" id="checked" aria-expanded="false" aria-controls="log">일정 불러오는 중</button>
+    <div class="log" id="log" hidden></div>
+    <p>빗금 홀드와 줄무늬 테이프는 센터 이용 불가(클로즈·세팅 휴무)예요.</p>
+    <a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSdPgmPFR2JckbTIMKCVY_dPwQ4ozsQIT91mZxINm5PT3kV6Jg/viewform" target="_blank" rel="noopener">의견 남기기 · 기능 요청 · 일정 제보</a>
+    <p class="credit">만든 사람 · 될락말락 크루 가율 · <a href="https://www.instagram.com/yuri_yuring/" target="_blank" rel="noopener">@yuri_yuring</a></p>
+  </div>
+</main>
+
+<script>
+// 공통 로직: 데이터·공휴일·필터·달 이동. 각 시안은 render(state)만 다르게 그린다.
+const GYMS = [
+  { id: "seomyeon", name: "웨이브락 서면", short: "서면", ig: "waverock_seomyeon", logo: "logos/seomyeon.jpg" },
+  { id: "namcheon", name: "웨이브락 남천", short: "남천", ig: "waverock_namcheon", logo: "logos/namcheon.jpg" },
+  { id: "pnu", name: "웨이브락 부산대", short: "부산대", ig: "waverock_pnu", logo: "logos/pnu.jpg" },
+  { id: "otter", name: "오터클라이밍", short: "오터", ig: "otterclimbing", logo: "logos/otter.jpg" },
+  { id: "pogo", name: "포고클라임", short: "포고", ig: "pogoclimb", logo: "logos/pogo.jpg" },
+  { id: "dolmenge", name: "돌멩이 전포", short: "돌멩이", ig: "dolmenge_jeonpo", logo: "logos/dolmenge.jpg" },
+  { id: "reverse", name: "리버스락", short: "리버스락", ig: "reverse.rock", logo: "logos/reverse.jpg" }
+];
+// 한국 공휴일(대체공휴일 포함). 2028년 이후는 추가 필요.
+const HOLIDAYS = {
+  "2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴",
+  "2026-03-01": "삼일절", "2026-03-02": "대체공휴일", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날",
+  "2026-05-25": "대체공휴일", "2026-06-03": "지방선거일", "2026-06-06": "현충일", "2026-08-15": "광복절",
+  "2026-08-17": "대체공휴일", "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴",
+  "2026-10-03": "개천절", "2026-10-05": "대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절",
+  "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴",
+  "2027-02-09": "대체공휴일", "2027-03-01": "삼일절", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날",
+  "2027-06-06": "현충일", "2027-08-15": "광복절", "2027-08-16": "대체공휴일", "2027-09-14": "추석 연휴",
+  "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "대체공휴일",
+  "2027-10-09": "한글날", "2027-10-11": "대체공휴일", "2027-12-25": "성탄절", "2027-12-27": "대체공휴일"
+};
+// 인스타에서 가져온 글자는 HTML로 해석되지 않게 바꿔서 넣는다
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const G = Object.fromEntries(GYMS.map(g => [g.id, g]));
+const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => new Date(s + "T00:00");
+const md = s => { const d = parse(s); return `${d.getMonth() + 1}/${d.getDate()}(${DOW[d.getDay()]})`; };
+const span = s => s.from === s.to ? md(s.from) : `${md(s.from)} ~ ${md(s.to)}`;
+const todayIso = iso(new Date());
+const S = { view: (() => { const d = new Date(); d.setDate(1); return d; })(), on: new Set(GYMS.map(g => g.id)), data: { checked: "", settings: [] } };
+
+function items() { return S.data.settings.filter(s => G[s.gym] && S.on.has(s.gym)).sort((a, b) => a.from.localeCompare(b.from)); }
+function eventsOn(key, list) { return list.filter(s => s.from <= key && key <= s.to); }
+function monthCells() {
+  const list = items(), start = new Date(S.view); start.setDate(1 - S.view.getDay());
+  const cells = [];
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    if (i % 7 === 0 && i >= 28 && d.getMonth() !== S.view.getMonth()) break;
+    const key = iso(d);
+    cells.push({ d, key, day: d.getDate(), dow: d.getDay(), inMonth: d.getMonth() === S.view.getMonth(),
+      today: key === todayIso, holiday: HOLIDAYS[key] || "", events: eventsOn(key, list) });
+  }
+  return cells;
+}
+function split() { const l = items(); return { up: l.filter(s => s.to >= todayIso), past: l.filter(s => s.to < todayIso).reverse() }; }
+function monthHolidays() {
+  const p = `${S.view.getFullYear()}-${pad(S.view.getMonth() + 1)}-`;
+  return Object.entries(HOLIDAYS).filter(([k]) => k.startsWith(p));
+}
+const $ = id => document.getElementById(id);
+function boot(render) {
+  const chips = $("chips");
+  if (chips) GYMS.forEach(g => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.style.cssText = gc(g.id); b.dataset.gym = g.id; b.setAttribute("aria-pressed", "true");
+    b.innerHTML = `<img src="${g.logo}" alt=""><span>${g.name}</span>`;
+    b.onclick = () => { S.on.has(g.id) ? S.on.delete(g.id) : S.on.add(g.id); b.setAttribute("aria-pressed", S.on.has(g.id)); render(); };
+    chips.appendChild(b);
+  });
+  const nav = (n) => () => { if (n === 0) { S.view = new Date(); S.view.setDate(1); S.sel = todayIso; } else S.view.setMonth(S.view.getMonth() + n); render(); };
+  if ($("prev")) $("prev").onclick = nav(-1);
+  if ($("next")) $("next").onclick = nav(1);
+  if ($("today")) $("today").onclick = nav(0);
+  if ($("swipe")) enableSwipe($("swipe"), render);
+  render();
+  fetch("data.json", { cache: "no-store" }).then(r => r.json()).then(j => {
+    S.data = j; showChecked(j); render();
+  }).catch(() => { if ($("checked")) $("checked").textContent = "일정을 불러오지 못했어요. 새로고침해 주세요."; });
+}
+const gc = id => `--c:var(--${id});--on:var(--${id}-on, #fff)`;
+// 모바일: 날짜 탭 선택, 좌우 스와이프로 달 이동
+S.sel = todayIso;
+function selectDay(key, render) { S.sel = key; render(); }
+function dayDetail() { return { key: S.sel, holiday: HOLIDAYS[S.sel] || "", events: eventsOn(S.sel, items()) }; }
+function enableSwipe(el, render) {
+  let x0 = null, y0 = null;
+  el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { S.view.setMonth(S.view.getMonth() + (dx < 0 ? 1 : -1)); render(); }
+  }, { passive: true });
+}
+function longDate(key) { const d = parse(key); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일`; }
+
+// 마지막 확인 시각 + 누르면 최근 확인 기록(무엇이 추가됐는지) 펼치기
+function showChecked(j) {
+  const b = $("checked"), box = $("log"); if (!b) return;
+  b.textContent = `${j.checkedAt || j.checked} 확인`;
+  if (!box) return;
+  const log = (j.log || []).slice(0, 6);
+  box.innerHTML = `<p class="logtitle">월·수·금 아침 자동 확인 기록</p>` + (log.length ? log.map(e => `<div class="logrow"><b>${esc(e.at)}</b>${
+    e.added && e.added.length ? `<ul>${e.added.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : `<span>새 일정 없음</span>`}</div>`).join("") : `<span>기록이 아직 없어요.</span>`);
+  b.onclick = () => { box.hidden = !box.hidden; b.setAttribute("aria-expanded", !box.hidden); };
+}
+
+function evRow(s, withDate) {
+  const g = G[s.gym], x = s.mode === "클로즈";
+  return `<div class="ev ${x ? "close" : ""}" style="${gc(s.gym)}"><img src="${g.logo}" alt="">
+    <div><strong>${g.name}<span class="badge ${x ? "x" : ""}">${x ? "이용 불가" : "오픈"}</span></strong>
+    <p>${withDate ? span(s) + " · " : ""}${esc(s.sector)} · ${esc(s.note)}</p></div></div>`;
+}
+function render() {
+  $("mnum").textContent = S.view.getMonth() + 1;
+  $("year").textContent = `${S.view.getFullYear()}년 · 좌우로 밀어서 달 이동`;
+  $("grid").innerHTML = monthCells().map(c => `
+    <button class="cell ${c.inMonth ? "" : "out"} ${c.today ? "today" : ""} ${c.key === S.sel ? "sel" : ""} ${c.dow === 0 ? "sun" : c.dow === 6 ? "sat" : ""} ${c.holiday ? "hol" : ""}"
+      data-key="${c.key}" aria-label="${longDate(c.key)} ${c.holiday} 세팅 ${c.events.length}건">
+      <span class="n">${c.day}</span>
+      ${c.holiday ? `<span class="hn">${c.holiday}</span>` : ""}
+      <span class="holds">${c.events.map(s => `<i class="hold ${s.mode === "클로즈" ? "close" : ""}" style="${gc(s.gym)}"></i>`).join("")}</span>
+    </button>`).join("");
+  $("grid").querySelectorAll(".cell").forEach(b => b.onclick = () => selectDay(b.dataset.key, render));
+  const d = dayDetail();
+  $("day").innerHTML = `<h2>${longDate(d.key)}${d.holiday ? `<small>${d.holiday}</small>` : ""}</h2>` +
+    (d.events.length ? d.events.map(s => evRow(s, false)).join("") : `<div class="none">이날은 세팅이 없어요.</div>`);
+  const { up, past } = split();
+  $("up").innerHTML = up.map(s => evRow(s, true)).join("") || `<div class="none">예정된 세팅이 없어요.</div>`;
+  $("past").innerHTML = past.map(s => evRow(s, true)).join("") || `<div class="none">지난 세팅이 없어요.</div>`;
+  $("pastsum").textContent = `지난 세팅 ${past.length}건`;
+}
+boot(render);
+</script>
+</body></html>
