@@ -1,4 +1,8 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><meta name="description" content="부산 클라이밍 암장 7곳의 루트세팅 일정을 한 캘린더로"></head><body><title>부산 암장 세팅 캘린더</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><meta name="description" content="부산 클라이밍 암장 7곳의 루트세팅·이용 불가 일정을 한 달력에서"><meta property="og:type" content="website"><meta property="og:url" content="https://sunnyu012-hub.github.io/busan-setting/">
+<meta property="og:title" content="부산 암장 세팅 캘린더"><meta property="og:description" content="부산 클라이밍 암장 7곳의 루트세팅·이용 불가 일정을 한 달력에서"><meta property="og:image" content="https://sunnyu012-hub.github.io/busan-setting/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#e9ebe8"><meta name="apple-mobile-web-app-title" content="세팅 캘린더"></head><body><title>부산 암장 세팅 캘린더</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -32,14 +36,21 @@
     font: 600 15px var(--body); padding: 0 12px; cursor: pointer; white-space: nowrap; }
   .navs { flex: none; }
   @media (max-width: 360px) { .navs button { min-width: 40px; height: 40px; padding: 0 10px; } .navs { gap: 4px; } }
-  .chips { display: flex; gap: 8px; overflow-x: auto; margin: 16px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0;
-    padding: 2px max(16px, env(safe-area-inset-left, 0px)) 6px; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 4px; border-radius: 20px;
-    border: 0; background: var(--chalk); color: var(--ink); font: 500 14px var(--body); cursor: pointer; }
-  .chip img { width: 32px; height: 32px; border-radius: 50%; }
-  .chip[aria-pressed="true"] { background: var(--c); color: var(--on); border-radius: 3px; transform: rotate(-1deg); clip-path: polygon(0 10%, 3% 0, 97% 6%, 100% 0, 99% 50%, 100% 100%, 96% 94%, 4% 100%, 0 92%, 1% 50%); }
+  .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .chip { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 2px 7px; border: 0; border-radius: 14px;
+    background: var(--chalk); color: var(--ink); font: 500 13px var(--body); cursor: pointer; }
+  .chip img, .chip .ci { width: 30px; height: 30px; border-radius: 50%; margin-bottom: 2px; }
+  .chip .ci { display: grid; place-items: center; background: var(--chalk); color: var(--ink); font: 400 11px var(--display); }
+  .chip b { font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip small { font-size: 11px; opacity: .85; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip.all { --c: var(--ink); --on: var(--chalk); }
+  .chip[aria-pressed="true"] { background: var(--c); color: var(--on); border-radius: 3px; transform: rotate(-1deg);
+    clip-path: polygon(0 6%, 3% 0, 97% 4%, 100% 0, 99% 50%, 100% 100%, 96% 96%, 4% 100%, 0 95%, 1% 50%); }
+  .chip:nth-child(2n)[aria-pressed="true"] { transform: rotate(1deg); }
   .chip[aria-pressed="false"] img { filter: grayscale(1); opacity: .5; }
+  .chip[aria-pressed="false"] small { opacity: .6; }
+  .off { margin: 10px 2px 0; font-size: 12px; color: var(--red); }
+  .off b { font-weight: 700; }
   .board { margin-top: 12px; background: var(--chalk); border-radius: 22px; padding: 12px 8px 14px; touch-action: pan-y; }
   .dows, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .dows div { text-align: center; font-size: 12px; color: var(--sub); padding-bottom: 6px; }
@@ -59,7 +70,7 @@
   .day { margin-top: 14px; }
   .day h2 { font: 400 22px var(--display); margin: 0 0 8px; }
   .day h2 small { font: 500 13px var(--body); color: var(--red); margin-left: 6px; }
-  .ev { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px 12px 12px; border-radius: 18px;
+  .ev { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 12px 12px; border-radius: 18px;
     background: var(--chalk); margin-bottom: 10px; }
   .ev::before { content: ""; position: absolute; left: -5px; top: 8px; width: 34px; height: 16px; background: var(--c); transform: rotate(-32deg);
     clip-path: polygon(0 10%, 3% 0, 97% 6%, 100% 0, 99% 50%, 100% 100%, 96% 94%, 4% 100%, 0 92%, 1% 50%); }
@@ -67,6 +78,9 @@
   .ev img { width: 44px; height: 44px; border-radius: 50%; }
   .ev strong { display: block; font-size: 16px; }
   .ev p { margin: 0; color: var(--sub); font-size: 13px; }
+  .ev .src { align-self: stretch; display: grid; place-items: center; padding: 0 4px; color: var(--sub); font-size: 12px; text-decoration: none; white-space: nowrap; }
+  .cal { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .cal a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 18px; background: var(--chalk); color: var(--ink); text-decoration: none; font-weight: 500; }
   .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 9px; margin-left: 6px; vertical-align: 2px;
     background: var(--c); color: var(--on); transform: rotate(-2deg); clip-path: polygon(0 10%, 3% 0, 97% 6%, 100% 0, 99% 50%, 100% 100%, 96% 94%, 4% 100%, 0 92%, 1% 50%); }
   .badge.x { background: var(--red); color: #fff; }
@@ -110,6 +124,7 @@
     </div>
   </div>
   <div class="chips" id="chips"></div>
+  <p class="off" id="off" hidden></p>
 
   <div class="board" id="swipe">
     <div class="dows"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
@@ -128,6 +143,10 @@
     <button type="button" class="checkbtn" id="checked" aria-expanded="false" aria-controls="log">일정 불러오는 중</button>
     <div class="log" id="log" hidden></div>
     <p>빗금 홀드와 줄무늬 테이프는 센터 이용 불가(클로즈·세팅 휴무)예요.</p>
+    <div class="cal">내 캘린더에 구독
+      <a href="webcal://sunnyu012-hub.github.io/busan-setting/calendar.ics">아이폰</a>
+      <a href="https://calendar.google.com/calendar/r?cid=webcal://sunnyu012-hub.github.io/busan-setting/calendar.ics" target="_blank" rel="noopener">구글</a>
+    </div>
     <a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSdPgmPFR2JckbTIMKCVY_dPwQ4ozsQIT91mZxINm5PT3kV6Jg/viewform" target="_blank" rel="noopener">의견 남기기 · 기능 요청 · 일정 제보</a>
     <p class="credit">만든 사람 · 될락말락 크루 가율 · <a href="https://www.instagram.com/yuri_.yuring/" target="_blank" rel="noopener">@yuri_.yuring</a></p>
   </div>
@@ -190,22 +209,23 @@ function monthHolidays() {
 }
 const $ = id => document.getElementById(id);
 function boot(render) {
-  const chips = $("chips");
-  if (chips) GYMS.forEach(g => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.style.cssText = gc(g.id); b.dataset.gym = g.id; b.setAttribute("aria-pressed", "true");
-    b.innerHTML = `<img src="${g.logo}" alt=""><span>${g.name}</span>`;
-    b.onclick = () => { S.on.has(g.id) ? S.on.delete(g.id) : S.on.add(g.id); b.setAttribute("aria-pressed", S.on.has(g.id)); render(); };
-    chips.appendChild(b);
-  });
-  const nav = (n) => () => { if (n === 0) { S.view = new Date(); S.view.setDate(1); S.sel = todayIso; } else S.view.setMonth(S.view.getMonth() + n); render(); };
+  const all = () => new Set(GYMS.map(g => g.id)), r = () => { drawChips(); render(); };
+  // 전체 상태에서 암장을 누르면 그 암장만, 아니면 켜고 끄기. 다 끄면 전체로 돌아간다.
+  if ($("chips")) $("chips").onclick = e => {
+    const b = e.target.closest(".chip"); if (!b) return; const id = b.dataset.gym;
+    if (!id) S.on = all();
+    else if (S.on.size === GYMS.length) S.on = new Set([id]);
+    else { S.on.has(id) ? S.on.delete(id) : S.on.add(id); if (!S.on.size) S.on = all(); }
+    r();
+  };
+  const nav = (n) => () => { if (n === 0) { S.view = new Date(); S.view.setDate(1); S.sel = todayIso; } else S.view.setMonth(S.view.getMonth() + n); r(); };
   if ($("prev")) $("prev").onclick = nav(-1);
   if ($("next")) $("next").onclick = nav(1);
   if ($("today")) $("today").onclick = nav(0);
-  if ($("swipe")) enableSwipe($("swipe"), render);
-  render();
+  if ($("swipe")) enableSwipe($("swipe"), r);
+  r();
   fetch("data.json", { cache: "no-store" }).then(r => r.json()).then(j => {
-    S.data = j; showChecked(j); render();
+    S.data = j; showChecked(j); r();
   }).catch(() => { if ($("checked")) $("checked").textContent = "일정을 불러오지 못했어요. 새로고침해 주세요."; });
 }
 const gc = id => `--c:var(--${id});--on:var(--${id}-on, #fff)`;
@@ -235,13 +255,36 @@ function showChecked(j) {
   b.onclick = () => { box.hidden = !box.hidden; b.setAttribute("aria-expanded", !box.hidden); };
 }
 
+// 암장별 마지막 뉴세팅이 며칠 전인지(탈거는 뺌). 세팅 기간 안이면 "세팅 중"
+function fresh(id) {
+  const l = S.data.settings.filter(s => s.gym === id && s.sector !== "탈거" && s.from <= todayIso);
+  if (!l.length) return "";
+  const to = l.reduce((m, s) => s.to > m ? s.to : m, "");
+  if (to >= todayIso) return "세팅 중";
+  const n = Math.round((parse(todayIso) - parse(to)) / 864e5);
+  return n === 1 ? "어제 세팅" : `${n}일 전 세팅`;
+}
+function drawChips() {
+  const c = $("chips"); if (!c) return;
+  c.innerHTML = `<button type="button" class="chip all" data-gym="" aria-pressed="${S.on.size === GYMS.length}"><span class="ci">ALL</span><b>전체</b><small>${GYMS.length}곳</small></button>` +
+    GYMS.map(g => `<button type="button" class="chip" style="${gc(g.id)}" data-gym="${g.id}" aria-pressed="${S.on.has(g.id)}"><img src="${g.logo}" alt=""><b>${g.short}</b><small>${fresh(g.id) || "&nbsp;"}</small></button>`).join("");
+}
+// 오늘 클로즈(이용 불가)인 암장 이름들. 필터와 상관없이 전체에서 찾는다
+function todayOff() { return GYMS.filter(g => S.data.settings.some(s => s.gym === g.id && s.mode === "클로즈" && s.from <= todayIso && todayIso <= s.to)).map(g => g.short); }
+// 인스타 주소만 링크로 쓴다(그 밖의 값은 암장 프로필로)
+function srcUrl(s) { return /^https:\/\/www\.instagram\.com\//.test(s.src || "") ? s.src : `https://www.instagram.com/${G[s.gym].ig}/`; }
+
 function evRow(s, withDate) {
   const g = G[s.gym], x = s.mode === "클로즈";
   return `<div class="ev ${x ? "close" : ""}" style="${gc(s.gym)}"><img src="${g.logo}" alt="">
     <div><strong>${g.name}<span class="badge ${x ? "x" : ""}">${x ? "이용 불가" : "오픈"}</span></strong>
-    <p>${withDate ? span(s) + " · " : ""}${esc(s.sector)} · ${esc(s.note)}</p></div></div>`;
+    <p>${withDate ? span(s) + " · " : ""}${esc(s.sector)} · ${esc(s.note)}</p></div>
+    <a class="src" href="${esc(srcUrl(s))}" target="_blank" rel="noopener" aria-label="${g.name} 인스타그램에서 보기">${s.src ? "원문" : "인스타"} ↗</a></div>`;
 }
 function render() {
+  const off = todayOff();
+  $("off").hidden = !off.length;
+  $("off").innerHTML = `오늘 이용 불가 · <b>${off.join(" · ")}</b>`;
   $("mnum").textContent = S.view.getMonth() + 1;
   $("year").textContent = `${S.view.getFullYear()}년 · 좌우로 밀어서 달 이동`;
   $("grid").innerHTML = monthCells().map(c => `
