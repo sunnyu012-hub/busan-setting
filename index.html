@@ -36,20 +36,21 @@
     font: 600 15px var(--body); padding: 0 12px; cursor: pointer; white-space: nowrap; }
   .navs { flex: none; }
   @media (max-width: 360px) { .navs button { min-width: 40px; height: 40px; padding: 0 10px; } .navs { gap: 4px; } }
-  .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-  .chip { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 2px 7px; border: 0; border-radius: 14px;
-    background: var(--chalk); color: var(--ink); font: 500 13px var(--body); cursor: pointer; }
-  .chip img, .chip .ci { width: 30px; height: 30px; border-radius: 50%; margin-bottom: 2px; }
-  .chip .ci { display: grid; place-items: center; background: var(--chalk); color: var(--ink); font: 400 11px var(--display); }
-  .chip b { font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .chip small { font-size: 11px; opacity: .85; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .chip.all { --c: var(--ink); --on: var(--chalk); }
-  .chip[aria-pressed="true"] { background: var(--c); color: var(--on); border-radius: 3px; transform: rotate(-1deg);
-    clip-path: polygon(0 6%, 3% 0, 97% 4%, 100% 0, 99% 50%, 100% 100%, 96% 96%, 4% 100%, 0 95%, 1% 50%); }
-  .chip:nth-child(2n)[aria-pressed="true"] { transform: rotate(1deg); }
-  .chip[aria-pressed="false"] img { filter: grayscale(1); opacity: .5; }
-  .chip[aria-pressed="false"] small { opacity: .6; }
-  .off { margin: 10px 2px 0; font-size: 12px; color: var(--red); }
+  .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; margin-top: 16px; }
+  .chip { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0; border: 0; background: none;
+    color: var(--ink); font: 600 13px var(--body); cursor: pointer; }
+  .chip img, .chip .ci { width: 44px; height: 44px; border-radius: 50%; margin-bottom: 5px;
+    box-shadow: 0 0 0 2px var(--wall), 0 0 0 4.5px var(--c); transition: box-shadow .15s, filter .15s, opacity .15s; }
+  .chip .ci { display: grid; place-items: center; background: var(--ink); color: var(--wall); font: 400 13px var(--display); }
+  .chip.all { --c: var(--ink); }
+  .chip b { font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip small { font-size: 11px; font-weight: 400; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip small.now { color: var(--c); font-weight: 700; }
+  .chip.all small, .chip.all small.now { color: var(--sub); }
+  .chip[aria-pressed="false"] img, .chip[aria-pressed="false"] .ci { box-shadow: 0 0 0 2px var(--wall), 0 0 0 3px var(--seam); filter: grayscale(1); opacity: .45; }
+  .chip[aria-pressed="false"] b { color: var(--sub); font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .chip img, .chip .ci { transition: none; } }
+  .off { margin: 14px 2px 0; font-size: 12px; color: var(--red); }
   .off b { font-weight: 700; }
   .board { margin-top: 12px; background: var(--chalk); border-radius: 22px; padding: 12px 8px 14px; touch-action: pan-y; }
   .dows, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
@@ -108,10 +109,57 @@
   .logrow ul { margin: 2px 0 0; padding-left: 18px; }
   @media (prefers-reduced-motion: reduce) { .checkbtn::after { transition: none; } }
   button:focus-visible, summary:focus-visible { outline: 2px solid var(--sat); outline-offset: 2px; }
+  main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .vt { font: 400 30px/1.1 var(--display); margin: 8px 0 14px; }
+  .vsub { color: var(--sub); font-size: 13px; margin: -8px 0 14px; }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--chalk); border-top: 1px solid var(--seam); padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; border: 0; background: none;
+    color: var(--sub); font: 500 11px var(--body); cursor: pointer; }
+  .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar button[aria-current="page"] { color: var(--ink); font-weight: 700; }
+  .tabbar button[aria-current="page"]::before { content: ""; position: absolute; top: -7px; width: 28px; height: 3px; border-radius: 2px; background: var(--ink); }
+  .tabbar > * { max-width: 140px; justify-self: center; width: 100%; }
+  .legend { color: var(--sub); font-size: 12px; margin: 8px 4px 0; }
+  .gseg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 14px; padding: 2px 16px 4px; }
+  .gseg::-webkit-scrollbar { display: none; }
+  .gseg button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 4px; border: 0; border-radius: 20px;
+    background: var(--chalk); color: var(--ink); font: 500 13px var(--body); cursor: pointer; }
+  .gseg img { width: 32px; height: 32px; border-radius: 50%; }
+  .gseg button[aria-pressed="true"] { background: var(--ink); color: var(--chalk); }
+  .lv { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; background: var(--chalk); border-radius: 14px; padding: 10px 14px; margin-bottom: 6px; }
+  .lv i { height: 20px; border-radius: 6px; background: var(--c); border: 1px solid var(--seam); }
+  .lv small { color: var(--sub); font-size: 13px; }
+  .empty { background: var(--chalk); border-radius: 18px; padding: 18px; color: var(--sub); font-size: 14px; }
+  .empty a { color: var(--ink); font-weight: 600; }
+  .gy { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--chalk); border-radius: 18px; padding: 12px 14px; margin-bottom: 8px; }
+  .gy img { width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 2px var(--chalk), 0 0 0 4px var(--c); }
+  .gy strong { display: block; font-size: 16px; }
+  .gy p { margin: 0; color: var(--sub); font-size: 13px; }
+  .gy .go { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .gy .go a { display: grid; place-items: center; min-height: 40px; border-radius: 12px; background: var(--wall); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .grp { background: var(--chalk); border-radius: 18px; margin-bottom: 12px; padding: 4px 0; }
+  .grp h3 { font-size: 12px; color: var(--sub); font-weight: 500; margin: 0; padding: 10px 16px 2px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 16px; border-top: 1px solid var(--seam); font-size: 15px; color: var(--ink); text-decoration: none; }
+  .grp h3 + .row, .grp h3 + .mine, .grp h3 + .foot { border-top: 0; }
+  .row small { color: var(--sub); font-size: 13px; text-align: right; }
+  .row .links { display: flex; gap: 6px; }
+  .row .links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 18px; background: var(--wall); color: var(--ink); text-decoration: none; font-size: 13px; }
+  .mine { padding: 8px 12px 12px; }
+  .mine .chips { margin-top: 4px; }
+  .mine .hint { color: var(--sub); font-size: 12px; margin: 10px 4px 0; }
+  .sw { display: flex; background: var(--wall); border-radius: 12px; padding: 3px; }
+  .sw button { border: 0; background: none; color: var(--ink); font: 500 13px var(--body); padding: 6px 12px; border-radius: 9px; cursor: pointer; min-height: 34px; }
+  .sw button[aria-pressed="true"] { background: var(--ink); color: var(--chalk); }
+  .grp details { border-top: 1px solid var(--seam); padding: 0 16px; }
+  .grp details summary { font-weight: 400; font-size: 15px; justify-content: space-between; }
+  .grp details ol { margin: 0 0 12px; padding-left: 20px; color: var(--sub); font-size: 14px; }
+  .grp .foot { margin: 0; padding: 10px 16px 12px; border-top: 1px solid var(--seam); }
   @media (min-width: 700px) { .cell { min-height: 72px; } .holds { max-width: 60px; } .hold { width: 14px; height: 13px; } }
 </style>
 
 <main>
+ <section id="v-schedule" class="view">
   <div class="top">
     <div>
       <div class="month"><b id="mnum">12</b><span>월 세팅</span></div>
@@ -130,6 +178,7 @@
     <div class="dows"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
     <div class="grid" id="grid"></div>
   </div>
+  <p class="legend">빗금 홀드·줄무늬 테이프는 센터 이용 불가(클로즈·세팅 휴무)예요.</p>
 
   <div class="day" id="day"></div>
 
@@ -138,19 +187,53 @@
     <div id="up"></div>
     <details><summary id="pastsum">지난 세팅</summary><div id="past"></div></details>
   </section>
+ </section>
 
-  <div class="foot">
-    <button type="button" class="checkbtn" id="checked" aria-expanded="false" aria-controls="log">일정 불러오는 중</button>
-    <div class="log" id="log" hidden></div>
-    <p>빗금 홀드와 줄무늬 테이프는 센터 이용 불가(클로즈·세팅 휴무)예요.</p>
-    <div class="cal">내 캘린더에 구독
-      <a href="webcal://sunnyu012-hub.github.io/busan-setting/calendar.ics">아이폰</a>
-      <a href="https://calendar.google.com/calendar/r?cid=webcal://sunnyu012-hub.github.io/busan-setting/calendar.ics" target="_blank" rel="noopener">구글</a>
-    </div>
-    <a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSdPgmPFR2JckbTIMKCVY_dPwQ4ozsQIT91mZxINm5PT3kV6Jg/viewform" target="_blank" rel="noopener">의견 남기기 · 기능 요청 · 일정 제보</a>
-    <p class="credit">만든 사람 · 될락말락 크루 가율 · <a href="https://www.instagram.com/yuri_.yuring/" target="_blank" rel="noopener">@yuri_.yuring</a></p>
+ <section id="v-grades" class="view" hidden>
+  <h1 class="vt">난이도표</h1>
+  <p class="vsub">암장별 난이도 색, 쉬운 것부터</p>
+  <div class="gseg" id="gseg"></div>
+  <div id="ladder"></div>
+ </section>
+
+ <section id="v-gyms" class="view" hidden>
+  <h1 class="vt">암장 바로가기</h1>
+  <p class="vsub">인스타 공지와 길 찾기</p>
+  <div id="gymlist"></div>
+ </section>
+
+ <section id="v-prefs" class="view" hidden>
+  <h1 class="vt">설정</h1>
+  <div class="grp"><h3>내 암장</h3>
+    <div class="mine"><div class="chips" id="mine"></div><p class="hint">고른 암장만 처음 화면에 보여요. 이 폰에만 저장돼요.</p></div>
   </div>
+  <div class="grp"><h3>화면</h3>
+    <div class="row">화면 모드<div class="sw" id="theme"><button type="button" data-t="">자동</button><button type="button" data-t="light">밝게</button><button type="button" data-t="dark">어둡게</button></div></div>
+  </div>
+  <div class="grp"><h3>내 폰에 넣기</h3>
+    <div class="row">캘린더 구독<span class="links">
+      <a href="webcal://sunnyu012-hub.github.io/busan-setting/calendar.ics">아이폰</a>
+      <a href="https://calendar.google.com/calendar/r?cid=webcal://sunnyu012-hub.github.io/busan-setting/calendar.ics" target="_blank" rel="noopener">구글</a></span></div>
+    <details><summary>홈 화면에 앱처럼 추가하기</summary><ol>
+      <li>아이폰: 사파리에서 공유 버튼 → 홈 화면에 추가</li>
+      <li>안드로이드: 크롬 메뉴(⋮) → 홈 화면에 추가</li>
+      <li>주소는 sunnyu012-hub.github.io/busan-setting 으로 열어야 아이콘이 생겨요.</li></ol></details>
+  </div>
+  <div class="grp"><h3>기타</h3>
+    <div class="foot"><button type="button" class="checkbtn" id="checked" aria-expanded="false" aria-controls="log">일정 불러오는 중</button>
+      <div class="log" id="log" hidden></div></div>
+    <a class="row" href="https://docs.google.com/forms/d/e/1FAIpQLSdPgmPFR2JckbTIMKCVY_dPwQ4ozsQIT91mZxINm5PT3kV6Jg/viewform" target="_blank" rel="noopener">의견 남기기 · 기능 요청 · 일정 제보<small>↗</small></a>
+    <a class="row" href="https://www.instagram.com/yuri_.yuring/" target="_blank" rel="noopener">만든 사람<small>될락말락 크루 가율 · @yuri_.yuring</small></a>
+  </div>
+ </section>
 </main>
+
+<nav class="tabbar" aria-label="메뉴">
+  <button type="button" data-v="schedule"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2"/><circle cx="13" cy="14.5" r="1.2"/></svg>세팅일정</button>
+  <button type="button" data-v="grades"><svg viewBox="0 0 24 24"><path d="M5 20v-6M10 20V10M15 20V7M20 20V4"/></svg>난이도표</button>
+  <button type="button" data-v="gyms"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg>인스타</button>
+  <button type="button" data-v="prefs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>설정</button>
+</nav>
 
 <script>
 // 공통 로직: 데이터·공휴일·필터·달 이동. 각 시안은 render(state)만 다르게 그린다.
@@ -186,7 +269,10 @@ const parse = s => new Date(s + "T00:00");
 const md = s => { const d = parse(s); return `${d.getMonth() + 1}/${d.getDate()}(${DOW[d.getDay()]})`; };
 const span = s => s.from === s.to ? md(s.from) : `${md(s.from)} ~ ${md(s.to)}`;
 const todayIso = iso(new Date());
-const S = { view: (() => { const d = new Date(); d.setDate(1); return d; })(), on: new Set(GYMS.map(g => g.id)), data: { checked: "", settings: [] } };
+// 이 기기에만 저장(내 암장·화면 모드). 막힌 브라우저면 그냥 기본값
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const myGyms = () => { const m = (store.get("myGyms") || []).filter(id => GYMS.some(g => g.id === id)); return m.length ? new Set(m) : new Set(GYMS.map(g => g.id)); };
+const S = { view: (() => { const d = new Date(); d.setDate(1); return d; })(), on: myGyms(), data: { checked: "", settings: [] } };
 
 function items() { return S.data.settings.filter(s => G[s.gym] && S.on.has(s.gym)).sort((a, b) => a.from.localeCompare(b.from)); }
 function eventsOn(key, list) { return list.filter(s => s.from <= key && key <= s.to); }
@@ -267,7 +353,7 @@ function fresh(id) {
 function drawChips() {
   const c = $("chips"); if (!c) return;
   c.innerHTML = `<button type="button" class="chip all" data-gym="" aria-pressed="${S.on.size === GYMS.length}"><span class="ci">ALL</span><b>전체</b><small>${GYMS.length}곳</small></button>` +
-    GYMS.map(g => `<button type="button" class="chip" style="${gc(g.id)}" data-gym="${g.id}" aria-pressed="${S.on.has(g.id)}"><img src="${g.logo}" alt=""><b>${g.short}</b><small>${fresh(g.id) || "&nbsp;"}</small></button>`).join("");
+    GYMS.map(g => `<button type="button" class="chip" style="${gc(g.id)}" data-gym="${g.id}" aria-pressed="${S.on.has(g.id)}"><img src="${g.logo}" alt=""><b>${g.short}</b><small class="${fresh(g.id) === "세팅 중" ? "now" : ""}">${fresh(g.id) || "&nbsp;"}</small></button>`).join("");
 }
 // 오늘 클로즈(이용 불가)인 암장 이름들. 필터와 상관없이 전체에서 찾는다
 function todayOff() { return GYMS.filter(g => S.data.settings.some(s => s.gym === g.id && s.mode === "클로즈" && s.from <= todayIso && todayIso <= s.to)).map(g => g.short); }
@@ -303,6 +389,49 @@ function render() {
   $("past").innerHTML = past.map(s => evRow(s, true)).join("") || `<div class="none">지난 세팅이 없어요.</div>`;
   $("pastsum").textContent = `지난 세팅 ${past.length}건`;
 }
+// 화면 전환: 주소 끝 #grades 처럼 화면마다 링크가 생긴다. 없으면 세팅일정
+const VIEWS = ["schedule", "grades", "gyms", "prefs"];
+function show() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "schedule";
+  VIEWS.forEach(k => $("v-" + k).hidden = k !== v);
+  document.querySelectorAll(".tabbar button").forEach(b => b.dataset.v === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (v === "grades") drawGrades(); if (v === "gyms") drawGyms(); if (v === "prefs") drawPrefs();
+  scrollTo(0, 0);
+}
+document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => { location.hash = b.dataset.v === "schedule" ? "" : b.dataset.v; show(); });
+addEventListener("hashchange", show);
+
+// 난이도표: data.json의 grades[암장] = [{c:"#색", n:"이름", v:"메모"}]. 없으면 준비 중
+let gsel = GYMS[0].id;
+function drawGrades() {
+  $("gseg").innerHTML = GYMS.map(g => `<button type="button" data-g="${g.id}" aria-pressed="${g.id === gsel}"><img src="${g.logo}" alt="">${g.short}</button>`).join("");
+  $("gseg").querySelectorAll("button").forEach(b => b.onclick = () => { gsel = b.dataset.g; drawGrades(); });
+  const list = ((S.data.grades || {})[gsel] || []).filter(x => /^#[0-9a-f]{3,8}$/i.test(x.c || ""));
+  $("ladder").innerHTML = list.length ? list.map((x, i) => `<div class="lv" style="--c:${x.c}"><i></i><strong>${esc(x.n)}</strong><small>${esc(x.v || i + 1 + "단계")}</small></div>`).join("")
+    : `<div class="empty">${G[gsel].name} 난이도표는 아직 정리 전이에요.<br><a href="https://www.instagram.com/${G[gsel].ig}/" target="_blank" rel="noopener">인스타에서 보기 ↗</a></div>`;
+}
+function drawGyms() {
+  $("gymlist").innerHTML = GYMS.map(g => `<div class="gy" style="${gc(g.id)}"><img src="${g.logo}" alt="">
+    <div><strong>${g.name}</strong><p>@${g.ig}${fresh(g.id) ? " · " + fresh(g.id) : ""}</p></div>
+    <div class="go"><a href="https://www.instagram.com/${g.ig}/" target="_blank" rel="noopener">인스타 ↗</a>
+    <a href="https://map.naver.com/p/search/${encodeURIComponent(g.name)}" target="_blank" rel="noopener">지도 ↗</a></div></div>`).join("");
+}
+// 설정: 내 암장(이 기기 저장), 화면 모드
+function drawPrefs() {
+  const mine = myGyms();
+  $("mine").innerHTML = GYMS.map(g => `<button type="button" class="chip" style="${gc(g.id)}" data-g="${g.id}" aria-pressed="${mine.has(g.id)}"><img src="${g.logo}" alt=""><b>${g.short}</b></button>`).join("");
+  $("mine").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    const m = myGyms(), id = b.dataset.g, all = m.size === GYMS.length;
+    const next = all ? new Set([id]) : (m.has(id) ? (m.delete(id), m) : m.add(id));
+    store.set("myGyms", next.size && next.size < GYMS.length ? [...next] : null);
+    S.on = myGyms(); drawChips(); render(); drawPrefs();
+  });
+  const t = store.get("theme") || "";
+  $("theme").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.t === t); b.onclick = () => { store.set("theme", b.dataset.t || null); applyTheme(); drawPrefs(); }; });
+}
+function applyTheme() { const t = store.get("theme"); if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+if (store.get("theme")) applyTheme();
 boot(render);
+show();
 </script>
 </body></html>
