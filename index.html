@@ -129,12 +129,12 @@
   .tabbar button[aria-current="page"]::before { content: ""; position: absolute; top: -7px; width: 28px; height: 3px; border-radius: 2px; background: var(--ink); }
   .tabbar > * { max-width: 140px; justify-self: center; width: 100%; }
   .legend { color: var(--sub); font-size: 12px; margin: 8px 4px 0; }
-  .gseg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 14px; padding: 2px 16px 4px; }
-  .gseg::-webkit-scrollbar { display: none; }
-  .gseg button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 4px; border: 0; border-radius: 20px;
-    background: var(--chalk); color: var(--ink); font: 500 13px var(--body); cursor: pointer; }
-  .gseg img { width: 32px; height: 32px; border-radius: 50%; }
-  .gseg button[aria-pressed="true"] { background: var(--ink); color: var(--chalk); }
+  .gseg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin: 0 0 14px; background: var(--chalk); border-radius: 22px; padding: 10px 4px; }
+  .gseg button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 0; border: 0; background: none; color: var(--sub); font: 500 11px var(--body); cursor: pointer; }
+  .gseg span { white-space: nowrap; }
+  .gseg img { width: 38px; height: 38px; border-radius: 50%; filter: grayscale(.6); opacity: .7; box-shadow: 0 0 0 2px var(--chalk), 0 0 0 3px var(--seam); }
+  .gseg button[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+  .gseg button[aria-pressed="true"] img { filter: none; opacity: 1; box-shadow: 0 0 0 2px var(--chalk), 0 0 0 4px var(--c); }
   .lv { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; background: var(--chalk); border-radius: 14px; padding: 10px 14px; margin-bottom: 6px; }
   .lv i { height: 20px; border-radius: 6px; background: var(--c); border: 1px solid var(--seam); }
   .lv small { color: var(--sub); font-size: 13px; }
@@ -152,24 +152,31 @@
   .ih img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px var(--chalk), 0 0 0 4px var(--c); }
   .ih strong { font-size: 17px; } .ih p { margin: 0; color: var(--sub); font-size: 13px; }
   .mapbox { background: var(--wall); border-radius: 16px; padding: 10px; }
-  .map { display: block; width: 100%; height: auto; max-height: 42vh; }
+  .map { display: block; width: 100%; height: auto; max-height: 58vh; margin: 0 auto; }
   .map .fl { fill: var(--chalk); opacity: .7; }
   .map .blk { fill: var(--seam); }
+  .map .rm { fill: var(--wall); stroke: var(--seam); stroke-width: calc(var(--sw) * .6); }
+  .map .w .tag rect { fill: var(--sat); stroke: none; }
+  .map .w .tag text, .map .w.on .tag text { fill: #fff; font-size: calc(var(--fs) * .7); }
+  .secs em { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--sat); border-radius: 8px; padding: 3px 6px; }
   .map .nt { fill: var(--sub); font: 500 var(--fs2) var(--body); text-anchor: middle; dominant-baseline: central; }
   .map .w { cursor: pointer; transition: opacity .2s; }
   .map .w polygon { fill: var(--chalk); stroke: var(--ink); stroke-width: var(--sw); stroke-linejoin: round; transition: fill .2s; }
   .map .w text { fill: var(--ink); font: 700 var(--fs) var(--body); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-  .map.has .w:not(.on) { opacity: .35; }
-  .map .w.on polygon { fill: var(--c); }
-  .map .w.on text { fill: var(--on); }
+  .map.has .w:not(.on) { opacity: .25; }
+  .map .w.col polygon { fill: var(--wc); stroke: #24272b; }
+  .map .w.col > text { fill: var(--tc); }
+  .map .w.on polygon { stroke-width: calc(var(--sw) * 2.2); }
+  .map .w.on:not(.col) polygon { fill: var(--c); }
+  .map .w.on:not(.col) > text { fill: var(--on); }
   .map .w.on { animation: blink .5s ease-in-out 3 alternate; }
   @keyframes blink { to { opacity: .55; } }
   @media (prefers-reduced-motion: reduce) { .map .w.on { animation: none; } }
-  .secs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .secs button { display: inline-flex; align-items: baseline; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 20px;
+  .secs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+  .secs button { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; line-height: 1; border: 0; border-radius: 20px;
     background: var(--wall); color: var(--ink); font: 600 14px var(--body); cursor: pointer; }
   .secs small { font-weight: 400; font-size: 12px; color: var(--sub); }
-  .secs button[aria-pressed="true"] { background: var(--c); color: var(--on); }
+  .secs button[aria-pressed="true"] { background: var(--ink); color: var(--chalk); }
   .secs button[aria-pressed="true"] small { color: inherit; opacity: .85; }
   .strip { display: flex; height: 14px; margin-top: 14px; border-radius: 7px; overflow: hidden; }
   .strip i { flex: 1; background: var(--g); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15); }
@@ -453,26 +460,31 @@ addEventListener("hashchange", show);
 const MAPS = {
   seomyeon: { vb: "790 440 910 1380", fs: 46,
     floor: "870,470 1330,545 1680,530 1660,1800 1540,1800 1190,1650 1160,1470 1380,1400 1380,960 1275,940 810,830",
-    walls: [{ k: "해피", p: "895,460 1330,545 1270,625 1180,615 1065,650 865,580" },
-      { k: "미드나잇", p: "805,730 955,765 1035,705 1150,745 1180,830 1275,880 1275,940 805,830" },
-      { k: "락랜드", p: "1465,720 1600,560 1655,555 1655,1135 1545,1065 1535,840 1465,830", r: -90, t: [1585, 850] },
-      { k: "캐슬", p: "1520,1225 1655,1180 1655,1590 1520,1530 1520,1410 1560,1340 1520,1290", r: -90, t: [1595, 1385] }] },
-  namcheon: { vb: "0 350 920 1500", fs: 50,
-    floor: "100,360 760,840 640,1000 520,1320 410,1840 190,1800 105,1735 245,1050 0,470",
-    walls: [{ k: "레드", p: "190,525 250,465 730,830 565,905 480,790 405,800 320,650 295,640", r: 37, t: [440, 690] },
-      { k: "화이트", p: "540,1315 640,1290 895,965 830,910 760,990 680,1015 650,1120 635,1195 590,1215", r: -52, t: [735, 1110] },
-      { k: "브라운", also: ["브라운1", "브라운2"], p: "250,1045 385,965 510,1055 470,1185 410,1215 360,1490 400,1550 380,1690 225,1660 220,1700 135,1680 170,1510 220,1505 285,1170", r: -80, t: [320, 1330] }] },
+    walls: [{ k: "해피", c: "#f5d547", p: "895,460 1330,545 1270,625 1180,615 1065,650 865,580" },
+      { k: "미드나잇", c: "#f4e3a1", p: "805,730 955,765 1035,705 1150,745 1180,830 1275,880 1275,940 805,830" },
+      { k: "락랜드", c: "#eba04a", p: "1465,720 1600,560 1655,555 1655,1135 1545,1065 1535,840 1465,830", r: -90, t: [1597, 880] },
+      { k: "캐슬", c: "#bdbdbd", p: "1520,1225 1655,1180 1655,1590 1520,1530 1520,1410 1560,1340 1520,1290", r: -90, t: [1595, 1385] }] },
+  // 남천: 공지 이미지 지도 부분을 600×950으로 잘라 따라 그림
+  namcheon: { vb: "-10 0 590 955", fs: 32,
+    floor: "45,10 470,330 415,430 335,610 300,650 250,945 120,915 120,880 65,875 100,700 150,445 0,300 0,40",
+    walls: [{ k: "레드", c: "#de4646", p: "155,78 455,310 350,358 300,322 290,282 245,295 200,235 180,200 150,165 118,125", r: 37, t: [270, 228] },
+      { k: "화이트", c: "#ffffff", p: "515,358 562,393 402,598 340,613 365,553 392,545 405,480 425,428 470,412", r: -55, t: [470, 480] },
+      { k: "브라운", c: "#b47a4a", also: ["브라운1", "브라운2"], p: "240,393 322,452 300,525 255,545 230,715 250,750 235,815 185,840 145,822 138,853 75,840 105,733 142,738 182,518 155,445", r: -78, t: [205, 640] }] },
   pnu: { vb: "150 715 1420 890", fs: 60,
     floor: "160,725 1555,745 1555,1590 160,1590", blk: ["160,725 515,725 515,870 445,870 445,1220 160,1220"],
-    walls: [{ k: "버터밀크", p: "520,725 1365,725 1310,790 1150,805 1085,990 920,1030 720,1025 640,910 520,905", t: [860, 860] },
-      { k: "아이스버그", p: "780,1140 890,1130 1090,1200 1145,1300 1080,1430 740,1475 605,1395 615,1275 720,1245" },
-      { k: "비숍", p: "1510,790 1555,790 1555,1545 1510,1545 1505,1440 1415,1395 1375,1240 1410,1180 1355,1080 1395,970 1505,890", r: 90, t: [1465, 1170] }] },
-  dolmenge: { vb: "165 85 420 295", fs: 17,
-    floor: "175,90 580,90 580,372 175,372", blk: ["287,228 333,228 333,266 287,266"],
-    notes: [["문보드", 310, 286], ["입구", 490, 245], ["트레이닝", 552, 284]],
-    walls: [{ k: "조약돌", p: "183,95 243,95 243,108 232,112 232,205 240,212 240,252 183,252", r: -90, t: [210, 175] },
-      { k: "몽돌", p: "298,95 400,95 400,210 362,210 362,108 298,108", r: -90, t: [381, 160] },
-      { k: "짱돌", p: "370,342 410,322 500,322 560,318 560,296 576,296 576,368 370,368", t: [455, 348] }] }
+    walls: [{ k: "버터밀크", c: "#e59b38", p: "520,725 1365,725 1310,790 1150,805 1085,990 920,1030 720,1025 640,910 520,905", t: [860, 860] },
+      { k: "아이스버그", c: "#ffffff", p: "780,1140 890,1130 1090,1200 1145,1300 1080,1430 740,1475 605,1395 615,1275 720,1245" },
+      { k: "비숍", c: "#f8e6ae", p: "1510,790 1555,790 1555,1545 1510,1545 1505,1440 1415,1395 1375,1240 1410,1180 1355,1080 1395,970 1505,890", r: 90, t: [1465, 1170] }] },
+  // 돌멩이: 매장 안내판 사진을 3배로 키운 좌표. rooms = [이름, x, y, 너비, 높이, 글자 회전]
+  dolmenge: { vb: "50 48 1215 836", fs: 46, fs2: 31,
+    floor: "40,40 1280,40 1280,890 40,890",
+    rooms: [["계단", 325, 60, 60, 95], ["라운지", 265, 195, 53, 380, -90], ["", 325, 190, 45, 385], ["계단", 325, 580, 105, 60], ["계단", 465, 645, 80, 60],
+      ["화장실", 605, 410, 120, 90], ["입구", 870, 472, 230, 30], ["트레이닝", 1110, 530, 135, 125], ["인포", 628, 645, 147, 60],
+      ["스트레칭", 68, 655, 160, 100], ["여자 탈의실", 68, 765, 187, 105], ["발 세척", 262, 765, 110, 105], ["남자 탈의실", 430, 768, 190, 102]],
+    blk: ["375,460 515,460 515,575 375,575"], notes: [["문보드", 445, 518]],
+    walls: [{ k: "조약돌", c: "#3a3d41", tc: "#fff", tag: "2층", v: 1, p: "68,62 245,62 245,100 190,100 210,230 195,370 220,380 220,500 205,530 68,530", t: [130, 320] },
+      { k: "몽돌", c: "#3a3d41", tc: "#fff", v: 1, p: "415,62 720,62 720,405 610,405 610,240 600,100 415,100", t: [665, 290] },
+      { k: "짱돌", c: "#3a3d41", tc: "#fff", p: "630,712 790,712 900,790 1080,790 1210,730 1210,665 1245,665 1245,870 630,870", t: [760, 815] }] }
 };
 function wallOf(gym, sec) { return ((MAPS[gym] || {}).walls || []).find(w => w.k === sec || (w.also || []).includes(sec)); }
 // 운영시간(인스타 소개글·사용자 제공, 2026-12 확인). d = 월~일
@@ -512,23 +524,25 @@ function wallState(gym, w) {
 const mid = p => { const a = p.split(" ").map(x => x.split(",").map(Number)); return a.reduce((s, q) => [s[0] + q[0] / a.length, s[1] + q[1] / a.length], [0, 0]); };
 function mapSvg(gym) {
   const m = MAPS[gym];
-  return `<svg class="map ${hl ? "has" : ""}" viewBox="${m.vb}" style="--fs:${m.fs}px;--sw:${m.fs / 9}px;--fs2:${m.fs * .7}px" role="img" aria-label="${G[gym].name} 섹터 지도${hl ? ", " + hl + " 강조" : ""}">
-    <polygon class="fl" points="${m.floor}"/>${(m.blk || []).map(p => `<polygon class="blk" points="${p}"/>`).join("")}
+  const fs2 = m.fs2 || m.fs * .7, rot = (r, x, y) => r ? `transform="rotate(${r} ${x} ${y})"` : "";
+  return `<svg class="map ${hl ? "has" : ""}" viewBox="${m.vb}" style="--fs:${m.fs}px;--sw:${m.fs / 9}px;--fs2:${fs2}px" role="img" aria-label="${G[gym].name} 섹터 지도${hl ? ", " + hl + " 강조" : ""}">
+    <polygon class="fl" points="${m.floor}"/>
+    ${(m.rooms || []).map(([t, x, y, w, h, r]) => `<rect class="rm" x="${x}" y="${y}" width="${w}" height="${h}" rx="${fs2 / 3}"/>${t ? `<text class="nt" x="${x + w / 2}" y="${y + h / 2}" ${rot(r, x + w / 2, y + h / 2)}>${t}</text>` : ""}`).join("")}
+    ${(m.blk || []).map(p => `<polygon class="blk" points="${p}"/>`).join("")}
     ${(m.notes || []).map(([t, x, y]) => `<text class="nt" x="${x}" y="${y}">${t}</text>`).join("")}
     ${m.walls.map(w => { const [x, y] = w.t || mid(w.p);
-      return `<g class="w ${w.k === hl ? "on" : ""}" data-k="${w.k}"><polygon points="${w.p}"/><text x="${x}" y="${y}" ${w.r ? `transform="rotate(${w.r} ${x} ${y})"` : ""}>${w.k}</text></g>`; }).join("")}</svg>`;
+      return `<g class="w ${w.k === hl ? "on" : ""} ${w.c ? "col" : ""}" data-k="${w.k}" style="${w.c ? `--wc:${w.c};--tc:${w.tc || "#24272b"}` : ""}"><polygon points="${w.p}"/><text x="${x}" y="${y}" ${rot(w.r, x, y)}>${w.v ? [...w.k].map((c, i, a) => `<tspan x="${x}" y="${y + (i - (a.length - 1) / 2) * m.fs * 1.15}">${c}</tspan>`).join("") : w.k}</text>${w.tag ? `<g class="tag"><rect x="${x - m.fs * .9}" y="${y - m.fs * (w.v ? 3.4 : 2.6)}" width="${m.fs * 1.8}" height="${m.fs * 1.1}" rx="${m.fs * .55}"/><text x="${x}" y="${y - m.fs * (w.v ? 2.85 : 2.05)}">${w.tag}</text></g>` : ""}</g>`; }).join("")}</svg>`;
 }
 let gsel = GYMS[0].id, hl = "";
 function drawInfo() {
-  $("gseg").innerHTML = GYMS.map(g => `<button type="button" data-g="${g.id}" aria-pressed="${g.id === gsel}"><img src="${g.logo}" alt="">${g.short}</button>`).join("");
+  $("gseg").innerHTML = GYMS.map(g => `<button type="button" data-g="${g.id}" style="${gc(g.id)}" aria-pressed="${g.id === gsel}"><img src="${g.logo}" alt=""><span>${g.short}</span></button>`).join("");
   $("gseg").querySelectorAll("button").forEach(b => b.onclick = () => { gsel = b.dataset.g; hl = ""; drawInfo(); });
-  $("gseg").querySelector('[aria-pressed="true"]').scrollIntoView({ block: "nearest", inline: "center" });
   const g = G[gsel], m = MAPS[gsel], h = HOURS[gsel], td = todayLine(gsel);
   const grades = ((S.data.grades || {})[gsel] || []).filter(x => /^#[0-9a-f]{3,8}$/i.test(x.c || ""));
   $("ginfo").innerHTML = `<div class="ib" style="${gc(gsel)}">
     <div class="ih"><img src="${g.logo}" alt=""><div><strong>${g.name}</strong><p>${fresh(gsel) || "@" + g.ig}</p></div></div>
     ${m ? `<div class="mapbox">${mapSvg(gsel)}</div>
-      <div class="secs">${m.walls.map(w => `<button type="button" data-k="${w.k}" aria-pressed="${w.k === hl}">${w.k}<small>${wallState(gsel, w)}</small></button>`).join("")}</div>`
+      <div class="secs">${m.walls.map(w => `<button type="button" data-k="${w.k}" aria-pressed="${w.k === hl}">${w.k}${w.tag ? `<em>${w.tag}</em>` : ""}<small>${wallState(gsel, w)}</small></button>`).join("")}</div>`
       : `<div class="empty">섹터 지도는 아직 준비 중이에요.</div>`}
     ${grades.length ? `<div class="strip" role="img" aria-label="난이도 쉬운 것부터 ${grades.map(x => esc(x.n)).join(", ")}">${grades.map(x => `<i style="--g:${x.c}" title="${esc(x.n)}"></i>`).join("")}</div><p class="sl"><span>쉬움</span><span>난이도 색 ${grades.length}단계</span><span>어려움</span></p>` : ""}
   </div>
