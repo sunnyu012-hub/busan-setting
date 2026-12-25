@@ -1,7 +1,13 @@
 {
-  "checked": "2026-12-23",
-  "checkedAt": "2026-12-23 09:10",
+  "checked": "2026-12-25",
+  "checkedAt": "2026-12-25 09:09",
   "log": [
+    {
+      "at": "2026-12-25 09:09",
+      "added": [
+        "오터클라이밍 · 볼더링 전체 · 1/2(토)~1/3(일) · 클로즈"
+      ]
+    },
     {
       "at": "2026-12-23 09:10",
       "added": []
@@ -195,6 +201,7 @@
     {"gym":"namcheon","sector":"레드","from":"2027-01-20","to":"2027-01-21","mode":"오픈","note":"08:00~18:00","src":"https://www.instagram.com/p/Dg_vYhIj3Bc/"},
     {"gym":"namcheon","sector":"화이트","from":"2027-01-25","to":"2027-01-26","mode":"오픈","note":"08:00~18:00","src":"https://www.instagram.com/p/Dg_vYhIj3Bc/"},
     {"gym":"pnu","sector":"아이스버그","from":"2027-02-01","to":"2027-02-02","mode":"클로즈","note":"08:00~18:00","src":"https://www.instagram.com/p/Dg_vYhIj3Bc/"},
-    {"gym":"namcheon","sector":"브라운1","from":"2027-02-03","to":"2027-02-04","mode":"오픈","note":"08:00~18:00","src":"https://www.instagram.com/p/Dg_vYhIj3Bc/"}
+    {"gym":"namcheon","sector":"브라운1","from":"2027-02-03","to":"2027-02-04","mode":"오픈","note":"08:00~18:00","src":"https://www.instagram.com/p/Dg_vYhIj3Bc/"},
+    {"gym":"otter","sector":"볼더링 전체","from":"2027-01-02","to":"2027-01-03","mode":"클로즈","note":"정기휴무, 전날 19시까지 운영","src":"https://www.instagram.com/p/DhUYq4BRCjj/"}
   ]
 }
